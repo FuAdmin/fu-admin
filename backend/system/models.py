@@ -1,6 +1,7 @@
 import hashlib
 import os
 
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from utils.models import CoreModel
@@ -410,3 +411,27 @@ class GeneratorTemplate(CoreModel):
         verbose_name = '代码生成器模板'
         verbose_name_plural = verbose_name
         ordering = ('-create_datetime',)
+
+
+class Notice(CoreModel):
+    NOTICE_TYPE_CHOICES = (
+        (0, "通知"),
+        (1, "消息"),
+        (2, "待办"),
+    )
+    title = models.CharField(max_length=255, verbose_name="标题", help_text="标题")
+    content = models.TextField(verbose_name="内容", help_text="内容", null=True, blank=True)
+    notice_type = models.IntegerField(choices=NOTICE_TYPE_CHOICES, default=0, verbose_name="消息类型", help_text="消息类型(0:通知 1:消息 2:待办)")
+    is_read = models.BooleanField(default=False, verbose_name="是否已读", help_text="是否已读")
+    user = models.ForeignKey(to=settings.AUTH_USER_MODEL, verbose_name="接收用户", help_text="接收用户", on_delete=models.CASCADE, db_constraint=False, related_name='notices')
+    extra = models.CharField(max_length=64, verbose_name="额外信息", help_text="额外信息(如状态标签)", null=True, blank=True)
+    color = models.CharField(max_length=32, verbose_name="标签颜色", help_text="标签颜色", null=True, blank=True)
+
+    class Meta:
+        db_table = "system_notice"
+        verbose_name = '消息通知'
+        verbose_name_plural = verbose_name
+        ordering = ('-create_datetime',)
+
+    def __str__(self):
+        return self.title
