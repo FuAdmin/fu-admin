@@ -42,24 +42,24 @@ export function markAllNoticeRead() {
   });
 }
 
-export function markBatchNoticeRead(params: MarkReadParams) {
+export function markBatchNoticeRead(data: MarkReadParams) {
   return defHttp.put<{ success: boolean }>({
     url: Api.NoticeMarkBatchRead,
-    params,
+    data,
   });
 }
 
 export function createNotice(data: Partial<NoticeModel>) {
   return defHttp.post<NoticeModel>({
     url: Api.NoticeList,
-    params: data,
+    data,
   });
 }
 
 export function updateNotice(noticeId: number, data: Partial<NoticeModel>) {
   return defHttp.put<NoticeModel>({
     url: `${Api.NoticeList}/${noticeId}`,
-    params: data,
+    data,
   });
 }
 
